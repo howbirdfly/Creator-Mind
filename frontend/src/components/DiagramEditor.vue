@@ -144,4 +144,27 @@ function change(node: DiagramNode) {
 .drag-indicator { position:fixed; z-index:60; pointer-events:none; padding:0.65rem 1rem; border-radius:0.5rem; background:#2d5839; color:white; box-shadow:0 6px 24px #25442a35; font-size:1rem; }
 .node-sort-move { transition:transform 220ms ease; }
 @media(max-width:520px) { .diagram-node { padding-left:2.9rem; } .node-drag-handle { width:1.9rem; left:0.35rem; } }
+
+.diagram-node-tools .node-editor { margin-top:10px; padding:0; background:none; border:0; box-shadow:none; }
+.node-editor .node-editor-heading { gap:6px; flex-wrap:wrap; }
+.node-editor-heading > span, .node-editor-heading p { font-size:12px; }
+.node-editor .node-list { gap:10px; margin-top:12px; }
+.node-editor .diagram-node { padding:10px; background:#f8faf9; border-color:#dce6e1; }
+.node-editor .diagram-node:focus-within { border-color:#34836c; }
+.diagram-node .node-drag-handle { top:8px; left:6px; width:26px; height:34px; }
+.diagram-node > .flex { padding-left:26px; gap:4px; font-size:13px; }
+.diagram-node .node-action { font-size:12px; padding:5px; min-height:32px; }
+.node-action.text-rose-700:hover:enabled { background:#fff1f2; }
+.diagram-node .node-shape-picker { padding:3px; gap:2px; background:white; }
+.node-shape-picker .shape-choice { padding:4px; min-height:30px; font-size:12px; gap:4px; }
+.diagram-node > :not(:first-child) { margin-top:6px; }
+.diagram-node textarea { min-height:72px; height:84px; resize:vertical; }
+.diagram-node summary { font-size:13px; color:#145c4d; padding:5px 0; overflow-wrap:anywhere; }
+.diagram-node blockquote { font-size:13px; line-height:1.65; background:#eaf5f0; }
+.diagram-node .bg-amber-50 { border-radius:6px; padding:2px 5px; background:#fff3d8; color:#92400e; }
+
+
+.node-editor .node-editor-help { margin:6px 0; font-size:13px; line-height:1.5; }
+.node-editor-heading .panel-heading { font-size:16px; margin:0; }
+
 </style>

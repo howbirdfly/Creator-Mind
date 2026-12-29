@@ -99,7 +99,17 @@ function bodyBaseline(box: ReturnType<typeof layoutSvg>['nodes'][number]) {
 function noteBaseline(box: ReturnType<typeof layoutSvg>['nodes'][number], index: number) {
   return Number.isFinite(box.noteY) ? box.noteY : bodyBaseline(box) + box.body.length * (props.diagram.nodes[index].font_size || 20) * 1.5 + 16
 }
-let gesture: { id: number; x: number; y: number; left: number; top: number; rx: number; ry: number; index: number; layer: 'shape' | 'text' | 'edge' | 'resize'; corner?: boolean } | undefined
+const resizeHandles = [
+  { key: 'nw', label: '左上角', x: 0, y: 0, cursor: 'nwse-resize' },
+  { key: 'n', label: '上边', x: .5, y: 0, cursor: 'ns-resize' },
+  { key: 'ne', label: '右上角', x: 1, y: 0, cursor: 'nesw-resize' },
+  { key: 'e', label: '右边', x: 1, y: .5, cursor: 'ew-resize' },
+  { key: 'se', label: '右下角', x: 1, y: 1, cursor: 'nwse-resize' },
+  { key: 's', label: '下边', x: .5, y: 1, cursor: 'ns-resize' },
+  { key: 'sw', label: '左下角', x: 0, y: 1, cursor: 'nesw-resize' },
+  { key: 'w', label: '左边', x: 0, y: .5, cursor: 'ew-resize' },
+]
+let gesture: { id: number; x: number; y: number; left: number; top: number; rx: number; ry: number; index: number; layer: 'shape' | 'text' | 'edge' | 'resize'; resize?: { handle: string; x: number; y: number; width: number; height: number } } | undefined
 function resetLayout() { props.diagram.nodes.forEach(n => { n.position = null; n.text_offset = null }); selected.value = -1; selectedEdge.value = -1; props.diagram.connections?.forEach(e => { e.bend = null }) }
 function orientation(value: boolean) { props.diagram.orientation = value ? 'vertical' : 'horizontal'; resetLayout() }
 function start(event: PointerEvent, index: number, part: 'shape' | 'text') {
@@ -121,7 +131,22 @@ function move(event: PointerEvent) {
     const boxes = geometry.value.nodes.map(b => ({ x: b.x, y: b.y }))
     props.diagram.nodes.forEach((n,i) => { n.position ??= boxes[i] })
   }
-  if (gesture.layer === 'resize') { const n = props.diagram.nodes[gesture.index]; n.width = Math.round(Math.max(180, Math.min(600, gesture.left + dx))); if (gesture.corner) n.height = Math.round(Math.max(120,Math.min(1800,gesture.top + dy))); return }
+  if (gesture.layer === 'resize') {
+    const n = props.diagram.nodes[gesture.index], initial = gesture.resize!
+    const west = initial.handle.includes('w'), north = initial.handle.includes('n')
+    if (west || initial.handle.includes('e')) {
+      const max = west ? Math.min(600, initial.x + initial.width - 24) : 600
+      n.width = Math.round(Math.max(180, Math.min(max, initial.width + (west ? -dx : dx))))
+    }
+    if (north || initial.handle.includes('s')) {
+      const max = north ? Math.min(1800, initial.y + initial.height - 140) : 1800
+      n.height = Math.round(Math.max(120, Math.min(max, initial.height + (north ? -dy : dy))))
+    }
+    const box = geometry.value.nodes[gesture.index]
+    if (west) n.position!.x = Math.max(24, initial.x + initial.width - box.width)
+    if (north) n.position!.y = Math.max(140, initial.y + initial.height - box.height)
+    return
+  }
   if (gesture.layer === 'edge') {
     props.diagram.connections![gesture.index].bend = { x: Math.round(Math.max(0, Math.min(4000, gesture.left + dx))), y: Math.round(Math.max(0, Math.min(4000, gesture.top + dy))) }; return
   }
@@ -129,9 +154,13 @@ function move(event: PointerEvent) {
   if (gesture.layer === 'text') node.text_offset = { x: Math.round(Math.max(-600, Math.min(600, gesture.left + dx))), y: Math.round(Math.max(-600, Math.min(600, gesture.top + dy))) }
   else node.position = { x: Math.round(Math.max(24, Math.min(4000, gesture.left + dx))), y: Math.round(Math.max(140, Math.min(4000, gesture.top + dy))) }
 }
-function resize(event: PointerEvent, index: number, corner = false) {
+function resize(event: PointerEvent, index: number, handle: string) {
   start(event, index, 'shape')
-  if (gesture) { gesture.layer = 'resize'; gesture.left = geometry.value.nodes[index].width; gesture.top = geometry.value.nodes[index].height; gesture.corner = corner }
+  if (gesture) {
+    const box = geometry.value.nodes[index]
+    gesture.layer = 'resize'
+    gesture.resize = { handle, x: box.x, y: box.y, width: box.width, height: box.height }
+  }
 }
 function editTitle() { void beginEdit('title',-1) }
 function end() { gesture = undefined; remember() }
@@ -234,8 +263,13 @@ async function download() {
             <text :font-size="diagram.nodes[i].font_size || 20" :font-weight="diagram.nodes[i].bold ? 700 : 400" :font-style="diagram.nodes[i].italic ? 'italic' : 'normal'"><tspan v-for="(line, j) in box.body" :key="j" x="0" :y="bodyBaseline(box) + j * (diagram.nodes[i].font_size || 20) * 1.5">{{ line }}</tspan></text>
             <text font-size="15" :fill="appearance.accent_color || '#117263'" @dblclick.stop="beginEdit('note',i)"><tspan v-for="(line, j) in box.note" :key="j" x="0" :y="noteBaseline(box,i) + j * 22">{{ line }}</tspan></text>
           </g>
-          <rect v-if="selected === i && layer === 'shape'" data-editor-only="true" :x="box.width - 7" :y="box.height - 7" width="14" height="14" fill="white" stroke="#34786b" stroke-width="2" style="cursor:nwse-resize" @pointerdown.stop="resize($event,i,true)" />
-          <rect v-if="selected === i && layer === 'shape'" data-editor-only="true" :x="box.width - 7" :y="box.height / 2 - 7" width="14" height="14" fill="white" stroke="#34786b" stroke-width="2" style="cursor:ew-resize" @pointerdown.stop="resize($event,i)" />
+          <template v-if="selected === i && layer === 'shape'">
+            <rect v-for="handle in resizeHandles" :key="handle.key" data-editor-only="true"
+              :data-resize-handle="handle.key" :aria-label="`调整节点 ${i + 1} ${handle.label}尺寸`"
+              :x="box.width * handle.x - 7" :y="box.height * handle.y - 7" width="14" height="14"
+              fill="white" stroke="#34786b" stroke-width="2" :style="{ cursor: handle.cursor }"
+              @pointerdown.stop="resize($event,i,handle.key)" />
+          </template>
           <rect v-if="selected === i" data-editor-only="true" :x="layer === 'text' ? box.textX - 5 : -5" :y="layer === 'text' ? box.textY - 5 : -5" :width="layer === 'text' ? box.width - 2 * (box.textX - (diagram.nodes[i].text_offset?.x || 0)) + 10 : box.width + 10" :height="layer === 'text' ? 78 + box.body.length * (diagram.nodes[i].font_size || 20) * 1.5 : box.height + 10" fill="none" stroke="#478e6a" stroke-width="2" stroke-dasharray="6 4" pointer-events="none" />
         </g>
         <text v-for="(line, i) in geometry.footer" :key="`footer-${i}`" x="48" :y="geometry.height - 24 - (geometry.footer.length - i - 1) * 24" font-size="16" :fill="appearance.text_color || '#375b53'" @dblclick.stop="beginEdit('footer',-1)">{{ line }}</text>
@@ -278,6 +312,7 @@ async function download() {
         <label v-if="layer === 'shape'">填充色<input type="color" :value="active.fill || '#ffffff'" @input="active.fill = ($event.target as HTMLInputElement).value" /></label>
         <label v-if="layer === 'shape'">边框色<input type="color" :value="active.stroke || '#bfd0b1'" @input="active.stroke = ($event.target as HTMLInputElement).value" /></label>
         <label v-if="layer === 'shape'">节点宽度<input type="range" min="180" max="600" step="10" :value="active.width || geometry?.nodes[selected]?.width || 240" @input="active.width = Number(($event.target as HTMLInputElement).value)" /></label>
+        <label v-if="layer === 'shape'">节点高度<input type="range" min="120" max="1800" step="10" :value="active.height || geometry.nodes[selected].height" @input="active.height = Number(($event.target as HTMLInputElement).value)" /></label>
         <label v-if="layer === 'text'">节点字体<select :value="active.font_family || ''" @change="active.font_family = ($event.target as HTMLSelectElement).value || null"><option value="">跟随全局</option><option v-for="font in fontOptions" :key="font.value" :value="font.value">{{ font.label }}</option></select></label>
         <label v-if="layer === 'text'">文字颜色<input type="color" :value="active.text_color || appearance.text_color || '#153832'" @input="active.text_color = ($event.target as HTMLInputElement).value" /></label>
         <div v-if="layer === 'text'" class="flex gap-2"><button class="btn-secondary" :aria-pressed="!!active.bold" @click="active.bold = !active.bold">加粗</button><button class="btn-secondary" :aria-pressed="!!active.italic" @click="active.italic = !active.italic">斜体</button></div>
@@ -290,7 +325,7 @@ async function download() {
     </aside>
       </details>
     </div>
-    <p class="panel-caption">点击图上的标题即可直接输入；图形、文字和连线可分别选择与拖动；双击原位编辑文字，Enter 完成，Esc 取消；方向键微调，Shift + 方向键移动 10 像素。SVG 下载保留矢量图形与文本。切换横竖版会恢复自动排版。E 编号对应原文片段，请在分享前核对。</p>
+    <p class="panel-caption">点击图上的标题即可直接输入；图形、文字和连线可分别选择与拖动；选中节点后可拖动四条边或四个角调整尺寸，内容较多时保留可读的最小高度；双击原位编辑文字，Enter 完成，Esc 取消；方向键微调，Shift + 方向键移动 10 像素。SVG 下载保留矢量图形与文本。切换横竖版会恢复自动排版。E 编号对应原文片段，请在分享前核对。</p>
   </section>
 </template>
 
@@ -316,7 +351,7 @@ async function download() {
 .canvas-inspector { display:grid; gap:0.9rem; position:sticky; top:1rem; max-height:75vh; overflow:auto; align-content:start; }
 .canvas-inspector label { min-width:0; }
 .canvas-inspector h4 { font-size:1.1rem; font-weight:600; color:#294e3b; }
-.canvas-inspector p { font-size:0.95rem; line-height:1.7; }
+.canvas-inspector p { font-size:1rem; line-height:1.7; }
 .preview-canvas-scroll { min-height:30rem; max-height:76vh; padding:1.5rem; background:#e5ebe3; border-radius:0.35rem; }
 .preview-canvas { box-shadow:0 3px 20px #25472b24; background:white; cursor:default; outline:none; }
 .preview-canvas g[tabindex] { cursor:move; outline:none; }
@@ -344,10 +379,10 @@ async function download() {
 .diagram-preview .preview-canvas-scroll { padding:10px; min-height:250px; max-height:58vh; background:#edf2f1; border-radius:9px; }
 .diagram-preview.expanded .preview-canvas-scroll { max-height:76vh; }
 .property-drawer { min-width:0; }
-.property-drawer > summary { padding:9px 12px; background:#f3f7f6; border-radius:8px; font-size:15px; color:#145c4d; cursor:pointer; font-weight:600; }
+.property-drawer > summary { padding:9px 12px; background:#f3f7f6; border-radius:8px; font-size:1rem; color:#145c4d; cursor:pointer; font-weight:600; }
 .property-drawer .canvas-inspector { position:static; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); align-items:start; gap:12px; max-height:none; background:white; }
 .canvas-inspector .appearance-controls { grid-column:1/-1; }
-.diagram-preview .panel-caption { font-size:15px; line-height:1.6; margin-top:8px; }
+.diagram-preview .panel-caption { font-size:1rem; line-height:1.6; margin-top:8px; }
 @media(max-width:600px) {
   .canvas-actions .panel-heading { width:100%; }
   .diagram-preview .preview-canvas-scroll { padding:4px; }

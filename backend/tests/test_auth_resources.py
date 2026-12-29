@@ -276,6 +276,14 @@ async def test_research_only_returns_selected_owned_evidence(resource_database):
         assert [row["source_id"] for row in result.sources] == [str(ids[0])]
         assert result.sources[0]["page_number"] == 3
         assert verify_draft(fact, result.sources).status == "verified"
+        expanded = await research(
+            db, owner.id,
+            SearchRequest(
+                query="图书馆：怎样规划阅读活动与开放时间", mode="keyword",
+                source_ids=[ids[0], ids[2]], include_shared=False,
+            ),
+        )
+        assert [row["source_id"] for row in expanded.sources] == [str(ids[0])]
         for scope in ([], [ids[2]]):
             request.source_ids = scope
             assert (await research(db, owner.id, request)).status == "no_results"

@@ -292,27 +292,41 @@ async function submit() {
 @keyframes sketch-pulse { to { opacity:0.35; transform:translateY(-3px); } }
 .diagram-workspace { grid-template-columns:minmax(0,1fr); }
 
-.diagram-studio .diagram-heading { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; padding:0; border:none; }
-.diagram-heading .panel-caption { font-size:15px; margin:0; }
-.diagram-heading > div { margin:0 0 0 auto; font-size:15px; }
-.studio-layout { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:12px; }
-.source-panel, .diagram-node-tools { min-width:0; padding:14px; }
-.studio-layout summary { cursor:pointer; color:#145c4d; font-weight:600; font-size:15px; }
-.source-panel[open] > summary { margin-bottom:10px; }
+.diagram-studio { gap:1.5rem; }
+.diagram-studio .diagram-heading { display:flex; flex-direction:column; align-items:flex-start; gap:.65rem; padding:.5rem 0 1.25rem; border-bottom:1px solid #d1dfc8; }
+.diagram-heading .panel-caption { font-size:1.125rem; line-height:1.75; margin:0; color:#596f60; }
+.diagram-heading > div { margin:0 0 0 auto; font-size:1rem; }
+.studio-layout { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:1.5rem; }
+.source-panel, .diagram-node-tools { min-width:0; padding:1.25rem; }
+.studio-layout summary { cursor:pointer; color:#244e3c; font-weight:600; font-size:1.125rem; line-height:1.6; }
+.source-panel[open] > summary { margin-bottom:1.25rem; padding-bottom:.85rem; border-bottom:1px solid #dce5d6; }
 .source-panel .diagram-brief { background:white; }
 .source-panel fieldset { min-width:0; }
-.diagram-studio .diagram-template-options button { min-width:0; gap:3px; padding:10px; white-space:normal; }
-.diagram-template-options button strong { font-size:15px; }
-.diagram-template-options button span { font-size:15px; line-height:1.45; }
+.diagram-studio .diagram-brief fieldset > * + * { margin-top:1.25rem; }
+.diagram-studio .diagram-brief :is(label,select,textarea) { font-size:1.125rem; line-height:1.65; }
+.diagram-studio .diagram-brief select { min-height:48px; }
+.diagram-studio .diagram-brief > fieldset > .btn-primary { min-height:50px; font-size:1.125rem; }
+.diagram-studio .diagram-brief .panel-heading { font-size:1.375rem; }
+.diagram-studio .diagram-brief button.text-brand-700 { min-height:44px; font-size:1.0625rem; }
+.diagram-studio .diagram-template-options button { min-width:0; gap:.5rem; padding:1rem .85rem; white-space:normal; }
+.diagram-template-options button strong { font-size:1.1875rem; }
+.diagram-template-options button span { font-size:1.0625rem; line-height:1.65; color:#586d5d; }
 .diagram-studio .diagram-template-options button[aria-pressed=true] { color:#10483d; background:#eaf5f0; border-color:#145c4d; box-shadow:inset 0 0 0 1px #145c4d; }
-.diagram-studio .diagram-provenance { font-size:15px; background:#eaf5f0; color:#145c4d; padding:7px 10px; border-color:#34836c; }
+.diagram-studio .diagram-provenance { font-size:1rem; background:#eaf5f0; color:#145c4d; padding:7px 10px; border-color:#34836c; }
 .diagram-studio .diagram-workspace { gap:8px; }
 @media(min-width:1100px) {
-  .studio-layout { grid-template-columns:300px minmax(0,1fr); grid-template-rows:auto 1fr; }
+  .studio-layout { grid-template-columns:360px minmax(0,1fr); grid-template-rows:auto 1fr; }
   .diagram-workspace, .diagram-empty { grid-column:2; grid-row:1/3; position:sticky; top:82px; }
   .diagram-node-tools { grid-column:1; }
 }
+.diagram-studio .diagram-empty { min-height:36rem; background:#f1f6eb; border-color:#d0dfc2; gap:1.5rem; }
+.diagram-empty > .diagram-eyeline { color:#617950; font-size:1.125rem; }
+.diagram-empty > p:not(.diagram-eyeline) { color:#5b7050; font-size:1.1875rem; }
+.diagram-empty-steps,.drag-explainer { color:#5b7050; font-size:1.0625rem; line-height:1.75; }
 @media(max-width:600px) {
+  .diagram-studio { gap:1rem; }
+  .source-panel,.diagram-node-tools { padding:1rem; }
+  .diagram-studio .diagram-empty { min-height:29rem; padding:1.5rem 1rem; }
   .diagram-heading .panel-caption { flex-basis:100%; }
   .diagram-heading > div { margin:0; }
   .diagram-empty { min-width:0; }

@@ -19,7 +19,7 @@ const strength = computed(() => !props.password ? '未输入' : !valid.value ? '
 </template>
 
 <style scoped>
-.password-strength { color:#71806f; font-size:0.8rem; line-height:1.6; }
+.password-strength { color:#71806f; font-size:1rem; line-height:1.6; }
 .password-strength strong,.met { color:#356a4c; }
 ul { display:flex; flex-wrap:wrap; gap:0.25rem 1rem; margin-top:0.3rem; padding:0; list-style:none; }
 </style>

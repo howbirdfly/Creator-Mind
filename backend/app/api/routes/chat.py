@@ -1,5 +1,5 @@
 import logging
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
 from fastapi import APIRouter, Response
@@ -115,7 +115,10 @@ async def send_chat(
                 role="assistant",
                 request_id=body.request_id,
                 content="",
-                created_at=datetime.now(UTC),
+                created_at=max(
+                    await db.scalar(select(func.clock_timestamp())),
+                    user.created_at + timedelta(microseconds=1),
+                ),
             )
             db.add(assistant)
         assistant.content = chat.reply_text(state)

@@ -1,9 +1,10 @@
 import json
+import re
 from enum import StrEnum
 from typing import Any
 
 import httpx
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from app.core.config import settings
 
@@ -32,6 +33,15 @@ class IntentSlots(BaseModel):
     instruction: str | None = None
     text: str | None = None
     query: str | None = None
+
+    @field_validator("length", mode="before")
+    @classmethod
+    def normalize_length(cls, value):
+        if isinstance(value, str):
+            match = re.fullmatch(r"\s*(?:大约|约)?\s*([0-9]+)\s*字?(?:左右)?\s*", value)
+            if match:
+                return int(match[1])
+        return value
 
 
 class IntentResult(BaseModel):
@@ -63,6 +73,7 @@ intent 只能是以下之一：
 只输出一个 JSON 对象，字段为 intent、confidence（0 到 1）、slots、missing_fields、
 clarification_question。
 slots 仅允许 topic、format、audience、length、source_ids、draft_id、instruction、text、query。
+length 必须是正整数或 null，不要包含“约”“字”“左右”等文字。
 未明确提供的槽位用 null 或空数组，不要猜测。新建内容缺少主题时，将 topic 加入 missing_fields，
 并提出简短问题。
 修改草稿时区分草稿标识与修改要求；核查时将待核查内容放入 text。不要声称已检索、写作、核查或保存。"""
@@ -125,7 +136,7 @@ def classify_intent_candidate(
         request_data["thinking"] = {"type": "disabled"}
     endpoint = f"{settings.llm_base_url.rstrip('/')}/chat/completions"
     owns_client = client is None
-    http_client = client or httpx.Client(timeout=30)
+    http_client = client or httpx.Client(timeout=httpx.Timeout(90, connect=10))
     try:
         response = http_client.post(endpoint, headers=headers, json=request_data)
         response.raise_for_status()

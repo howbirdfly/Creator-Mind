@@ -8,6 +8,8 @@ export default defineConfig(({ mode }) => {
   const proxyTarget = env.VITE_DEV_PROXY_TARGET || 'http://127.0.0.1:8000'
 
   return {
+    // Keep dependency caches local when worktrees share node_modules.
+    cacheDir: fileURLToPath(new URL('./.vite', import.meta.url)),
     plugins: [vue()],
     resolve: {
       alias: {

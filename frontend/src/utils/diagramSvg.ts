@@ -32,7 +32,9 @@ export function layoutSvg(data: Diagram) {
         label, labelLines, bodyY, noteY, note }
     })
     const rowHeight = Math.max(...group.map(n => n.height))
-    group.forEach(n => { n.textY += (rowHeight - n.height) / 2; n.height = rowHeight })
+    group.forEach((n, i) => {
+      if (data.nodes[row + i].position?.y === undefined) n.y += (rowHeight - n.height) / 2
+    })
     nodes.push(...group)
     top += rowHeight + 44
   }

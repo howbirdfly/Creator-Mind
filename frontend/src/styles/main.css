@@ -266,5 +266,5 @@
 
 /* Keep source selection and generation forms readable across workspace pages. */
 :is(.writing-brief, .guide-brief, .diagram-brief, .room-composer) :is(label, legend, input, select, textarea) { font-size:1rem; line-height:1.65; }
-:is(.writing-brief, .guide-brief, .diagram-brief, .room-composer) :is(.text-sm, .panel-caption, .guide-scope-caption) { font-size:.9375rem; line-height:1.7; }
+:is(.writing-brief, .guide-brief, .diagram-brief, .room-composer) :is(.text-sm, .panel-caption, .guide-scope-caption) { font-size:1rem; line-height:1.7; }
 :is(.writing-brief, .guide-brief, .diagram-brief, .room-composer) :is(input:not([type="checkbox"]):not([type="radio"]), select) { min-height:44px; }

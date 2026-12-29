@@ -3,7 +3,7 @@ import hashlib
 import re
 from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
 
-from sqlalchemy import delete, or_, select
+from sqlalchemy import case, delete, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -132,23 +132,48 @@ async def search_sources(
     available = None if request.source_ids == [] else await db.scalar(select(Source.id).where(*source_filters).limit(1))
     rows = []
     if available is not None and request.mode == "keyword":
-        escaped = request.query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-        pattern = f"%{escaped}%"
-        statement = (
+        def matches(term: str):
+            escaped = term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+            pattern = f"%{escaped}%"
+            return or_(
+                SourceChunk.content.ilike(pattern, escape="\\"),
+                Source.title.ilike(pattern, escape="\\"),
+            )
+
+        base = (
             select(SourceChunk, Source.title, Source.source_url)
             .join(Source, Source.id == SourceChunk.source_id)
             .where(
                 *source_filters,
                 SourceChunk.user_id == user_id,
-                or_(
-                    SourceChunk.content.ilike(pattern, escape="\\"),
-                    Source.title.ilike(pattern, escape="\\"),
-                ),
             )
+        )
+        statement = (
+            base.where(matches(request.query))
             .order_by(Source.created_at.desc(), SourceChunk.ordinal)
             .limit(request.limit)
         )
-        rows = [(chunk, title, source_url, 0.0) for chunk, title, source_url in (await db.execute(statement)).all()]
+        found = (await db.execute(statement)).all()
+        if not found:
+            # A complete article title rarely occurs verbatim in a source.
+            terms = []
+            for part in re.findall(r"[A-Za-z][A-Za-z0-9-]{2,}|[\u3400-\u9fff]{2,}", request.query):
+                if re.fullmatch(r"[\u3400-\u9fff]{9,}", part):
+                    terms.extend(part[i:i + 4] for i in range(len(part) - 3))
+                else:
+                    terms.append(part)
+            predicates = [
+                matches(term) for term in dict.fromkeys(terms) if term != request.query
+            ][:64]
+            if predicates:
+                score = sum(case((predicate, 1), else_=0) for predicate in predicates)
+                statement = (
+                    base.where(or_(*predicates))
+                    .order_by(score.desc(), Source.created_at.desc(), SourceChunk.ordinal)
+                    .limit(request.limit)
+                )
+                found = (await db.execute(statement)).all()
+        rows = [(chunk, title, source_url, 0.0) for chunk, title, source_url in found]
     elif available is not None:
         client = embedding_client or EmbeddingClient()
         query_text = request.query

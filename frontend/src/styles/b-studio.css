@@ -9,7 +9,7 @@
 }
 .b-studio .page-main-title { margin: 0; }
 .b-studio .draft-status:not(.has-recovery) { padding: 4px 0; border: 0; background: transparent; }
-.b-studio .draft-status :is(p,strong) { display:inline; font-size:15px; line-height:1.5; margin-right:8px; }
+.b-studio .draft-status :is(p,strong) { display:inline; font-size:1rem; line-height:1.5; margin-right:8px; }
 .b-studio .draft-status.has-recovery { padding:10px 12px; }
 .b-studio :is(.writing-brief,.manuscript-panel,.studio-jobs,.source-panel,.diagram-node-tools,.diagram-preview,.writer-review,.diagram-empty) {
   border: 1px solid var(--studio-border);
@@ -18,7 +18,7 @@
   box-shadow: 0 3px 12px #15383206;
 }
 .b-studio :is(.btn-primary,.btn-secondary) {
-  min-height: 44px; padding: 7px 11px; font-size:15px; line-height:1.4; border-radius:8px;
+  min-height: 44px; padding: 7px 11px; font-size:1rem; line-height:1.4; border-radius:8px;
 }
 .b-studio .btn-primary { background:var(--studio-green); color:white; border-color:var(--studio-green); }
 .b-studio .btn-primary:enabled:hover { background:#10483d; }
@@ -35,14 +35,14 @@
 .b-studio :is(.writing-brief,.diagram-brief) [role=alert] { padding:10px; border-radius:8px; background:#fff1f2; color:#9f1239; }
 .b-studio .writing-tools { padding:10px 12px; gap:6px; background:#f6f8f9; align-items:center; }
 .b-studio .writing-tools .tool-group { flex:0 1 auto; gap:3px; padding:0; border:0; background:transparent; }
-.b-studio .writing-tools .tool-group-label { width:auto; font-size:15px; margin:0 4px 0 0; color:#52665f; }
-.b-studio .writing-tools .typography-controls .tool-group-label { font-size:15px; flex-basis:100%; }
-.b-studio .writing-tools label { font-size:15px; margin:0 4px 0 0; gap:4px; }
+.b-studio .writing-tools .tool-group-label { width:auto; font-size:1rem; margin:0 4px 0 0; color:#52665f; }
+.b-studio .writing-tools .typography-controls .tool-group-label { font-size:1rem; flex-basis:100%; }
+.b-studio .writing-tools label { font-size:1rem; margin:0 4px 0 0; gap:4px; }
 .b-studio .writing-tools :is(button,select,input[type=color]) {
-  font-size:15px; min-height:44px; height:44px; padding:3px 6px; gap:3px; border-radius:6px;
+  font-size:1rem; min-height:44px; height:44px; padding:3px 6px; gap:3px; border-radius:6px;
 }
 .b-studio .writing-tools input[type=color] { width:34px; padding:2px; }
-.b-studio .writing-count { font-size:15px; margin:0 0 0 auto; }
+.b-studio .writing-count { font-size:1rem; margin:0 0 0 auto; }
 @media(max-width:600px) {
   .b-studio { gap:8px; }
   .b-studio .draft-status { gap:6px; line-height:1.3; }

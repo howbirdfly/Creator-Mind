@@ -6,6 +6,51 @@ import DiagramPreview from './DiagramPreview.vue'
 import { svgMarkup } from '@/utils/diagramSvg'
 
 afterEach(() => vi.restoreAllMocks())
+
+it.each([
+  ['e', 40, 0], ['w', -40, 0], ['n', 0, -40], ['s', 0, 40],
+  ['ne', 40, -40], ['nw', -40, -40], ['se', 40, 40], ['sw', -40, 40],
+] as const)('resizes from %s without changing other nodes and supports undo', async (handle, dx, dy) => {
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+    measureText: (text: string) => ({ width: text.length * 10 }),
+  } as CanvasRenderingContext2D)
+  const diagram = reactive<Diagram>({
+    title: '四边缩放', template: 'flowchart', input_type: 'work', input_id: '1',
+    source_title: '来源', scope: '全部', evidence: [],
+    nodes: ['甲', '乙'].map((text, i) => ({
+      order: i + 1, text, time: null, status: 'supported', evidence_ids: [],
+      width: 200, height: 280, position: { x: 300 + i * 300, y: 300 },
+    })),
+  })
+  const before = JSON.stringify(diagram.nodes)
+  const other = JSON.stringify(diagram.nodes[1])
+  const view = mount(DiagramPreview, { props: { diagram } })
+  const canvas = view.get<SVGSVGElement>('svg.preview-canvas')
+  vi.spyOn(canvas.element, 'getBoundingClientRect').mockReturnValue({
+    width: Number(canvas.attributes('width')), height: Number(canvas.attributes('height')),
+  } as DOMRect)
+  await view.get('g[aria-label="节点 1 图形"]').trigger('focus')
+  expect(view.findAll('[data-resize-handle]')).toHaveLength(8)
+  const grip = view.get(`[data-resize-handle="${handle}"]`)
+  Object.defineProperty(grip.element, 'setPointerCapture', { value: vi.fn() })
+  await grip.trigger('pointerdown', { button: 0, pointerId: 7, clientX: 500, clientY: 500 })
+  await canvas.trigger('pointermove', { pointerId: 7, clientX: 500 + dx, clientY: 500 + dy })
+  await canvas.trigger('pointerup', { pointerId: 7 })
+  expect(diagram.nodes[0].width).toBe(dx ? 240 : 200)
+  expect(diagram.nodes[0].height).toBe(dy ? 320 : 280)
+  expect(diagram.nodes[0].position).toEqual({
+    x: handle.includes('w') ? 260 : 300, y: handle.includes('n') ? 260 : 300,
+  })
+  expect(JSON.stringify(diagram.nodes[1])).toBe(other)
+  await view.findAll('button').find(button => button.text() === '撤销')!.trigger('click')
+  expect(JSON.stringify(diagram.nodes)).toBe(before)
+  await view.findAll('button').find(button => button.text() === '重做')!.trigger('click')
+  expect(diagram.nodes[0].width).toBe(dx ? 240 : 200)
+  expect(JSON.stringify(diagram.nodes[1])).toBe(other)
+  expect(svgMarkup(canvas.element)).not.toContain('data-resize-handle')
+  view.unmount()
+})
+
 it('separates editable SVG shapes and text and exports vector content without selection decoration', async () => {
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({ measureText: (s: string) => ({ width: s.length * 12 }) } as CanvasRenderingContext2D)
   const diagram: Diagram = { title: '可编辑图解', template: 'flowchart', input_type: 'work', input_id: '1', source_title: '来源', scope: '全部', evidence: [], nodes: [{ order: 1, heading: '提炼的短标题', text: '<示例 & 文本>', time: null, status: 'supported', evidence_ids: ['E1'] }] }

@@ -27,6 +27,22 @@ describe('creation draft authentication boundary', () => {
     auth.status = 'authenticated'
   })
   afterEach(() => { wrapper?.unmount(); auth.$dispose(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
+  it('keeps creation settings visible and preserves them when returning from focused editing', async () => {
+    wrapper = mountCreation()
+    await flushPromises()
+    const settings = wrapper.get('form[aria-label="文章创作设置"]')
+    expect(settings.get('legend').text()).toBe('创作设置')
+    expect(settings.find('details.brief-options').exists()).toBe(false)
+    const inputs = settings.findAll('fieldset input')
+    await inputs[0].setValue('人物报道')
+    await inputs[1].setValue('高中生')
+    await inputs[2].setValue('1200')
+    await wrapper.findAll('button').find(button => button.text() === '专注编辑')!.trigger('click')
+    expect(settings.isVisible()).toBe(false)
+    await wrapper.findAll('button').find(button => button.text() === '返回创作设置')!.trigger('click')
+    expect(wrapper.get('form[aria-label="文章创作设置"]').attributes('style')).not.toContain('display: none')
+    expect(wrapper.findAll('fieldset input').map(input => (input.element as HTMLInputElement).value)).toEqual(['人物报道', '高中生', '1200'])
+  })
   it('recovers title and JSON only for the confirmed same identity', async () => {
     useDraftsStore().saveCreation('user-a', '我的标题', content)
     wrapper = mountCreation()

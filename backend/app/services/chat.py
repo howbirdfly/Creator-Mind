@@ -1,6 +1,7 @@
 """Connect authenticated conversations to the existing intent and creation tools."""
 
 import json
+import re
 from collections.abc import Mapping
 from functools import partial
 from typing import Any
@@ -74,6 +75,18 @@ async def run_chat(
         context += "\n最近草稿全文：\n" + previous_draft.workflow_result["draft"][:12000]
 
     def classify(text: str, history: str | None) -> IntentResult:
+        if body.agent_role == "writer":
+            length = re.search(r"(?<!\d)(\d{1,5})\s*字", text)
+            return IntentResult(
+                intent=Intent.CREATE_CONTENT,
+                confidence=1,
+                slots=IntentSlots(
+                    topic=text,
+                    audience=preferences.audience,
+                    format=preferences.format,
+                    length=int(length[1]) if length and int(length[1]) > 0 else None,
+                ),
+            )
         if effective_mode in {"chat", "retrieve_material", "fact_check"}:
             return IntentResult(
                 intent=Intent(effective_mode),
@@ -96,9 +109,6 @@ async def run_chat(
                 )
             )
         candidate = classify_intent_candidate(text, history)
-        if body.agent_role == "writer":
-            candidate.slots.audience = preferences.audience
-            candidate.slots.format = preferences.format
         if effective_mode == "create_content":
             candidate.intent = Intent.CREATE_CONTENT
             candidate.confidence = 1

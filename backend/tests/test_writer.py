@@ -77,6 +77,30 @@ def test_invalid_reference(monkeypatch):
         write_draft({"topic": "天文", "sources": []}, {})
 
 
+def test_writer_repairs_invalid_citations_once(monkeypatch):
+    replies = iter(["缺少引用的正文", "修正后的正文[1]"])
+    prompts = []
+
+    def generate(system, prompt):
+        prompts.append(prompt)
+        return next(replies)
+
+    monkeypatch.setattr("app.agents.writer.generate_text", generate)
+    result = write_draft({"topic": "天文", "sources": [{"chunk_id": "a", "excerpt": "资料"}]}, {})
+    assert result["draft"] == "修正后的正文[1]"
+    assert len(prompts) == 2 and "引用修正要求" in prompts[1]
+
+
+def test_writer_still_rejects_invalid_citations_after_repair(monkeypatch):
+    calls = []
+    monkeypatch.setattr(
+        "app.agents.writer.generate_text", lambda *args: calls.append(args) or "正文[99]"
+    )
+    with pytest.raises(ModelError):
+        write_draft({"topic": "天文", "sources": [{"chunk_id": "a", "excerpt": "资料"}]}, {})
+    assert len(calls) == 2
+
+
 def test_route(monkeypatch):
     app = FastAPI()
     app.include_router(writer.router)

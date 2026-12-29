@@ -5,11 +5,13 @@ from test_auth_resources import resource_database as resource_database
 from app.services.shared_materials import material_text, shared_materials
 
 
-def test_catalog_contains_105_licensed_text_cards_across_subjects():
+def test_catalog_contains_104_licensed_text_cards_across_subjects():
     rows = shared_materials()
-    assert len(rows) == 105
+    assert len(rows) == 104
     assert len({r["category"] for r in rows}) == 13
     assert len({r["id"] for r in rows}) == len(rows)
+    assert "art-open" not in {r["id"] for r in rows}
+    assert not any(r["source_url"] == "https://www.metmuseum.org/hubs/open-access" for r in rows)
     assert all(len(r["content"]) > 100 for r in rows)
     assert all(r["license_url"].startswith("https://") for r in rows)
     assert all("不包含外部" in material_text(r) for r in rows)
@@ -41,3 +43,5 @@ async def test_shared_catalog_is_common_but_imports_are_private(
         assert (await client.get(f"/api/v1/sources/{source['id']}/download")).status_code == 404
         missing = await client.post("/api/v1/shared-materials/unknown/import")
         assert missing.status_code == 404
+        removed = await client.post("/api/v1/shared-materials/art-open/import")
+        assert removed.status_code == 404

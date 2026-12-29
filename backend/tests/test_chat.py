@@ -156,6 +156,7 @@ async def test_chat_material_scope_and_workflow_results(resource_database, monke
         if mode in {"create_content", "fact_check"}:
             assert state["result"]["verification"]["status"] == "not_verified"
         history = (await client.get(path + "/messages")).json()
+        assert [message["role"] for message in history] == ["user", "assistant"]
         assert history[-1]["workflow_result"] == state
 
 

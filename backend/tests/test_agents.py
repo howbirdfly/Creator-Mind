@@ -4,6 +4,7 @@ from typing import Any
 
 import httpx
 import pytest
+from pydantic import ValidationError
 
 from app.agents.intent import (
     Intent,
@@ -15,6 +16,17 @@ from app.agents.intent import (
 from app.agents.tools import ToolContractError, invoke_tool
 from app.agents.workflow import execute_workflow
 from app.core.config import settings
+
+
+@pytest.mark.parametrize("value", ["200字", "约200字", "200字左右", "大约 200 字左右"])
+def test_intent_length_accepts_model_units(value):
+    assert IntentSlots(length=value).length == 200
+
+
+@pytest.mark.parametrize("value", ["200-300字", "随便写一些", "0字", "100001字"])
+def test_intent_length_rejects_ambiguous_or_out_of_range_values(value):
+    with pytest.raises(ValidationError):
+        IntentSlots(length=value)
 
 
 def make_result(

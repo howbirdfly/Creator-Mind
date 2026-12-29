@@ -189,68 +189,73 @@ async function submit() {
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="b-studio diagram-studio">
     <DraftStatus :state="localDraft.state.value" :at="localDraft.savedAt.value" :recovery="localDraft.hasRecovery.value" @recover="localDraft.recover" @discard="localDraft.discard" />
     <header class="diagram-heading">
       <h2 class="page-main-title">知识图解</h2>
       <p class="panel-caption">从一份内容提取步骤或事件，保存到创作项目，或导出图片。</p>
       <div v-if="diagram" class="mt-4 flex flex-wrap items-center gap-3"><button type="button" class="btn-primary" @click="saveOpen = true">{{ savedWorkId ? '保存修改' : '保存到作品' }}</button><span role="status" class="text-brand-700">{{ dirty ? '有未保存的图解' : saveMessage || '已保存' }}</span></div>
     </header>
-    <div class="grid items-start gap-5 xl:grid-cols-[300px_minmax(0,1fr)]">
-      <form class="diagram-brief panel p-5" @submit.prevent="submit">
-        <fieldset class="space-y-5 text-sm" :disabled="pending">
-          <div class="flex items-center justify-between">
-            <h3 class="panel-heading">选择来源</h3>
-            <button type="button" class="text-brand-700" @click="load(kind, selected)">刷新</button>
-          </div>
-          <div class="diagram-source-tabs flex gap-4"><label><input type="radio" name="kind" :checked="kind === 'work'" @change="load('work')" /> 作品库</label><label><input type="radio" name="kind" :checked="kind !== 'work'" @change="load('source')" /> 素材库</label></div>
-          <SharedMaterialPicker v-if="kind !== 'work'" :personal="sources" :model-value="jointIds" :max-selection="8" :disabled="pending" @update:model-value="selectMaterials" />
-          <select v-else v-model="selected" aria-label="输入来源" class="w-full rounded-lg border bg-white p-2"
-            :disabled="loading" @change="error = ''">
-            <option value="">{{ loading ? '加载中…' : '请选择一份内容' }}</option>
-            <template v-if="kind === 'work'">
-              <option v-for="w in works" :key="w.id" :value="w.id">{{ w.title }}</option>
-            </template>
-            <template v-else>
-              <option v-for="s in sources" :key="s.id" :value="s.id" :disabled="!ready(s)">
-                {{ s.title }} · {{ s.kind === 'style' ? '风格素材不可用' : status[s.status] }}
-              </option>
-            </template>
-          </select>
-          <div v-if="kind === 'work' && !loading && !(kind === 'work' ? works : sources).length" class="diagram-source-empty"><p>暂无内容，请先保存作品或上传素材。</p><RouterLink :to="{ name: kind === 'work' ? 'creation' : 'library' }">{{ kind === 'work' ? '去写一篇文章' : '去添加素材' }} →</RouterLink></div>
-          <button v-if="source" type="button" class="text-brand-700" @click="original = source">查看原始素材</button>
-          <div class="diagram-template-options flex gap-2">
-            <button v-for="t in (['auto', 'flowchart', 'timeline', 'outline'] as const)" :key="t" type="button"
-              class="flex-1" :class="template === t ? 'btn-primary' : 'btn-secondary'"
-              :aria-pressed="template === t" :aria-label="({ auto: '自动判断', flowchart: '流程图', timeline: '时间线', outline: '内容脉络' }[t])" @click="template = t"><AppIcon v-if="t === 'flowchart'" name="diagram" class="h-6 w-6" /><svg v-else aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="h-6 w-6"><path d="M4 12h16M6 7v10M12 5v14M18 7v10" /></svg><strong>{{ ({ auto: '自动判断', flowchart: '流程图', timeline: '时间线', outline: '内容脉络' }[t]) }}</strong><span>{{ ({ auto: '由模型选择合适结构', flowchart: '梳理步骤与先后关系', timeline: '按事件的时间排列', outline: '提炼观点与知识要点' }[t]) }}</span></button>
-          </div>
+    <div class="studio-layout">
+      <details class="source-panel panel" :open="!diagram || pending || !!error">
+        <summary>来源与模板</summary>
+        <form class="diagram-brief" @submit.prevent="submit">
+          <fieldset class="space-y-5 text-sm" :disabled="pending">
+            <div class="flex items-center justify-between">
+              <h3 class="panel-heading">选择来源</h3>
+              <button type="button" class="text-brand-700" @click="load(kind, selected)">刷新</button>
+            </div>
+            <div class="diagram-source-tabs flex gap-4"><label><input type="radio" name="kind" :checked="kind === 'work'" @change="load('work')" /> 作品库</label><label><input type="radio" name="kind" :checked="kind !== 'work'" @change="load('source')" /> 素材库</label></div>
+            <SharedMaterialPicker v-if="kind !== 'work'" :personal="sources" :model-value="jointIds" :max-selection="8" :disabled="pending" @update:model-value="selectMaterials" />
+            <select v-else v-model="selected" aria-label="输入来源" class="w-full rounded-lg border bg-white p-2"
+              :disabled="loading" @change="error = ''">
+              <option value="">{{ loading ? '加载中…' : '请选择一份内容' }}</option>
+              <template v-if="kind === 'work'">
+                <option v-for="w in works" :key="w.id" :value="w.id">{{ w.title }}</option>
+              </template>
+              <template v-else>
+                <option v-for="s in sources" :key="s.id" :value="s.id" :disabled="!ready(s)">
+                  {{ s.title }} · {{ s.kind === 'style' ? '风格素材不可用' : status[s.status] }}
+                </option>
+              </template>
+            </select>
+            <div v-if="kind === 'work' && !loading && !(kind === 'work' ? works : sources).length" class="diagram-source-empty"><p>暂无内容，请先保存作品或上传素材。</p><RouterLink :to="{ name: kind === 'work' ? 'creation' : 'library' }">{{ kind === 'work' ? '去写一篇文章' : '去添加素材' }} →</RouterLink></div>
+            <button v-if="source" type="button" class="text-brand-700" @click="original = source">查看原始素材</button>
+            <div class="diagram-template-options flex gap-2">
+              <button v-for="t in (['auto', 'flowchart', 'timeline', 'outline'] as const)" :key="t" type="button"
+                class="flex-1" :class="template === t ? 'btn-primary' : 'btn-secondary'"
+                :aria-pressed="template === t" :aria-label="({ auto: '自动判断', flowchart: '流程图', timeline: '时间线', outline: '内容脉络' }[t])" @click="template = t"><AppIcon v-if="t === 'flowchart'" name="diagram" class="h-6 w-6" /><svg v-else aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="h-6 w-6"><path d="M4 12h16M6 7v10M12 5v14M18 7v10" /></svg><strong>{{ ({ auto: '自动判断', flowchart: '流程图', timeline: '时间线', outline: '内容脉络' }[t]) }}</strong><span>{{ ({ auto: '由模型选择合适结构', flowchart: '梳理步骤与先后关系', timeline: '按事件的时间排列', outline: '提炼观点与知识要点' }[t]) }}</span></button>
+            </div>
 
-          <label class="block">重点说明（可选）
-            <textarea v-model="focus" class="mt-2 w-full rounded-lg border p-2" rows="3" maxlength="200" placeholder="例如：只关注项目里程碑" />
-          </label>
-          <p v-if="canSubmit" class="break-words rounded-lg bg-brand-50 p-3 leading-6 text-brand-800">
-            {{ kind !== 'work' && jointIds.length > 1 ? `联合分析 ${jointIds.length} 份素材` : kind === 'shared' ? '已选择共享素材' : work?.title || source?.title }} · {{ source && focus.trim().length >= 2 ? '优先取前 10 条关键词命中，无匹配按原文顺序' : '按原文顺序' }}。最多发送 100 段、12,000 字符及重点说明至模型。
-          </p>
-          <button class="btn-primary w-full" :disabled="!canSubmit || loading || pending">{{ pending ? '生成中…' : '生成图解' }}</button>
-          <p v-if="error" role="alert" class="text-rose-700">{{ error }}</p>
-        </fieldset>
-      </form>
+            <label class="block">重点说明（可选）
+              <textarea v-model="focus" class="mt-2 w-full rounded-lg border p-2" rows="3" maxlength="200" placeholder="例如：只关注项目里程碑" />
+            </label>
+            <p v-if="canSubmit" class="break-words rounded-lg bg-brand-50 p-3 leading-6 text-brand-800">
+              {{ kind !== 'work' && jointIds.length > 1 ? `联合分析 ${jointIds.length} 份素材` : kind === 'shared' ? '已选择共享素材' : work?.title || source?.title }} · {{ source && focus.trim().length >= 2 ? '优先取前 10 条关键词命中，无匹配按原文顺序' : '按原文顺序' }}。最多发送 100 段、12,000 字符及重点说明至模型。
+            </p>
+            <button class="btn-primary w-full" :disabled="!canSubmit || loading || pending">{{ pending ? '生成中…' : '生成图解' }}</button>
+            <p v-if="error" role="alert" class="text-rose-700">{{ error }}</p>
+          </fieldset>
+        </form>
+      </details>
       <div v-if="diagram" class="diagram-workspace min-w-0">
         <p class="diagram-provenance">当前图解来源：{{ diagram.source_title }}<span v-if="diagram.input_type !== kind || diagram.input_id !== selected"> · 来源选择已变化，当前预览保留上一份图解，请重新生成。</span></p>
         <DiagramPreview :diagram="diagram" />
-        <details class="diagram-node-tools panel p-4"><summary class="cursor-pointer text-brand-700">节点排序与证据（可选）</summary>
-        <DiagramEditor @focusin="activeNode = Math.max(0, Array.from($el.querySelectorAll('.diagram-node')).indexOf(($event.target as HTMLElement).closest('.diagram-node')))" :diagram="diagram" :key="diagram.input_id" />
-        </details>
       </div>
       <section v-else class="diagram-empty panel">
         <div class="diagram-template-sketch" :class="{ 'is-timeline': template === 'timeline', 'is-pending': pending }" aria-hidden="true"><span></span><i></i><span></span><i></i><span></span></div><p class="diagram-eyeline">{{ pending ? '正在整理原文与证据' : '从文字，到图解' }}</p><h3>{{ pending ? '图解正在准备中…' : '让步骤和事件，一眼看清。' }}</h3><p>选择文章或素材，先生成{{ ({ auto: '适合文章的图解', flowchart: '流程图', timeline: '时间线', outline: '内容脉络' }[template]) }}。<br />拖动节点整理顺序，再回查依据、导出成图。</p><div class="drag-explainer"><span aria-hidden="true">⠿</span>生成后，拖住节点手柄调整顺序；也可用上下键。</div><div class="diagram-empty-steps"><span>01 / 选择内容</span><span>02 / 整理节点</span><span>03 / 核对并导出</span></div>
       </section>
+      <details v-if="diagram" open class="diagram-node-tools panel">
+        <summary class="cursor-pointer text-brand-700">节点排序与证据（可选）</summary>
+        <DiagramEditor @focusin="activeNode = Math.max(0, Array.from($el.querySelectorAll('.diagram-node')).indexOf(($event.target as HTMLElement).closest('.diagram-node')))" :diagram="diagram" :key="diagram.input_id" />
+      </details>
     </div>
     <SourcePreview v-if="original" :source="original" @close="original = undefined" />
     <SaveWorkDialog v-if="saveOpen && diagram" :payload="savePayload" :work-id="savedWorkId" :leaving="leaving" @saved="saved" @cancel="finish(false)" @discard="localDraft.discard(); finish(true)" />
   </div>
 </template>
 
+<style src="../styles/b-studio.css"></style>
 <style scoped>
 .diagram-heading { padding:1rem 0 1.5rem; border-bottom:1px solid #cfddc6; }
 .diagram-eyeline { color:#7d946d; font-size:1rem; margin-bottom:0.65rem; }
@@ -286,4 +291,31 @@ async function submit() {
 .drag-explainer > span { font-size:1.5rem; }
 @keyframes sketch-pulse { to { opacity:0.35; transform:translateY(-3px); } }
 .diagram-workspace { grid-template-columns:minmax(0,1fr); }
+
+.diagram-studio .diagram-heading { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; padding:0; border:none; }
+.diagram-heading .panel-caption { font-size:15px; margin:0; }
+.diagram-heading > div { margin:0 0 0 auto; font-size:15px; }
+.studio-layout { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:12px; }
+.source-panel, .diagram-node-tools { min-width:0; padding:14px; }
+.studio-layout summary { cursor:pointer; color:#145c4d; font-weight:600; font-size:15px; }
+.source-panel[open] > summary { margin-bottom:10px; }
+.source-panel .diagram-brief { background:white; }
+.source-panel fieldset { min-width:0; }
+.diagram-studio .diagram-template-options button { min-width:0; gap:3px; padding:10px; white-space:normal; }
+.diagram-template-options button strong { font-size:15px; }
+.diagram-template-options button span { font-size:15px; line-height:1.45; }
+.diagram-studio .diagram-template-options button[aria-pressed=true] { color:#10483d; background:#eaf5f0; border-color:#145c4d; box-shadow:inset 0 0 0 1px #145c4d; }
+.diagram-studio .diagram-provenance { font-size:15px; background:#eaf5f0; color:#145c4d; padding:7px 10px; border-color:#34836c; }
+.diagram-studio .diagram-workspace { gap:8px; }
+@media(min-width:1100px) {
+  .studio-layout { grid-template-columns:300px minmax(0,1fr); grid-template-rows:auto 1fr; }
+  .diagram-workspace, .diagram-empty { grid-column:2; grid-row:1/3; position:sticky; top:82px; }
+  .diagram-node-tools { grid-column:1; }
+}
+@media(max-width:600px) {
+  .diagram-heading .panel-caption { flex-basis:100%; }
+  .diagram-heading > div { margin:0; }
+  .diagram-empty { min-width:0; }
+}
+
 </style>

@@ -35,7 +35,10 @@ function remember() {
   const value = JSON.stringify(props.diagram)
   if (history.value.at(-1) !== value) { history.value.push(value); if (history.value.length > 40) history.value.shift(); future.value = [] }
 }
-watch(() => JSON.stringify(props.diagram), () => { if (!gesture && !inlineEdit.value && !restoring) remember() }, { flush: 'sync' })
+// Batch removal, insertion and order updates from a single sort into one undo step.
+watch(() => JSON.stringify(props.diagram), () => {
+  if (!gesture && !inlineEdit.value && !restoring) remember()
+})
 function undo() {
   if (history.value.length < 2) return
   restoring = true; future.value.push(history.value.pop()!); Object.assign(props.diagram, JSON.parse(history.value.at(-1)!)); restoring = false
@@ -190,7 +193,7 @@ async function download() {
 
 <template>
   <section :class="{ expanded }" class="diagram-preview panel min-w-0 space-y-4 p-5">
-    <div class="flex flex-wrap items-center gap-2">
+    <div class="canvas-actions">
       <h3 class="panel-heading mr-auto">图解编辑器</h3>
       <button class="btn-secondary" :disabled="history.length < 2 || !!inlineEdit" @click="undo">撤销</button>
       <button class="btn-secondary" :disabled="!future.length || !!inlineEdit" @click="redo">重做</button>
@@ -242,7 +245,8 @@ async function download() {
       </svg>
     </div>
     </div>
-    <aside class="canvas-inspector"><h4>画布与对象属性</h4>
+    <details class="property-drawer"><summary>画布与对象属性</summary>
+      <aside class="canvas-inspector">
       <details open class="appearance-controls"><summary>背景与全局字体</summary>
         <label>背景颜色<input type="color" :value="appearance.background || '#f9fcf8'" @input="appearance.background = ($event.target as HTMLInputElement).value" /></label>
         <label>背景样式<select aria-label="背景样式" v-model="appearance.pattern"><option value="plain">纯色</option><option value="grid">方格纸</option><option value="dots">点阵</option></select></label>
@@ -284,6 +288,7 @@ async function download() {
       </template>
       <button class="btn-secondary" @click="resetLayout">恢复自动排版</button>
     </aside>
+      </details>
     </div>
     <p class="panel-caption">点击图上的标题即可直接输入；图形、文字和连线可分别选择与拖动；双击原位编辑文字，Enter 完成，Esc 取消；方向键微调，Shift + 方向键移动 10 像素。SVG 下载保留矢量图形与文本。切换横竖版会恢复自动排版。E 编号对应原文片段，请在分享前核对。</p>
   </section>
@@ -329,4 +334,23 @@ async function download() {
 <style scoped>
 .canvas-editable-title { cursor:text; }
 .canvas-editable-title:hover,.canvas-editable-title:focus { text-decoration:underline; text-decoration-color:#97b29a; text-underline-offset:6px; outline:none; }
+
+.b-studio .diagram-preview { padding:12px; }
+.canvas-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.canvas-actions .panel-heading { font-size:16px; }
+.canvas-actions button[aria-pressed=true] { background:#eaf5f0; border-color:#6ca594; color:#10483d; }
+.diagram-preview .ppt-workspace { grid-template-columns:minmax(0,1fr); gap:10px; margin-top:10px; }
+.diagram-preview .ppt-stage { gap:8px; }
+.diagram-preview .preview-canvas-scroll { padding:10px; min-height:250px; max-height:58vh; background:#edf2f1; border-radius:9px; }
+.diagram-preview.expanded .preview-canvas-scroll { max-height:76vh; }
+.property-drawer { min-width:0; }
+.property-drawer > summary { padding:9px 12px; background:#f3f7f6; border-radius:8px; font-size:15px; color:#145c4d; cursor:pointer; font-weight:600; }
+.property-drawer .canvas-inspector { position:static; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); align-items:start; gap:12px; max-height:none; background:white; }
+.canvas-inspector .appearance-controls { grid-column:1/-1; }
+.diagram-preview .panel-caption { font-size:15px; line-height:1.6; margin-top:8px; }
+@media(max-width:600px) {
+  .canvas-actions .panel-heading { width:100%; }
+  .diagram-preview .preview-canvas-scroll { padding:4px; }
+}
+
 </style>

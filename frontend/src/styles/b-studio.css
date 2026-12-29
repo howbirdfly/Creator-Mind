@@ -1,0 +1,53 @@
+/* Shared by the writing and diagram workspaces only. */
+.b-studio {
+  --studio-green: #145c4d;
+  --studio-border: #dce5e3;
+  color: #1f2937;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.b-studio .page-main-title { margin: 0; }
+.b-studio .draft-status:not(.has-recovery) { padding: 4px 0; border: 0; background: transparent; }
+.b-studio .draft-status :is(p,strong) { display:inline; font-size:15px; line-height:1.5; margin-right:8px; }
+.b-studio .draft-status.has-recovery { padding:10px 12px; }
+.b-studio :is(.writing-brief,.manuscript-panel,.studio-jobs,.source-panel,.diagram-node-tools,.diagram-preview,.writer-review,.diagram-empty) {
+  border: 1px solid var(--studio-border);
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 3px 12px #15383206;
+}
+.b-studio :is(.btn-primary,.btn-secondary) {
+  min-height: 44px; padding: 7px 11px; font-size:15px; line-height:1.4; border-radius:8px;
+}
+.b-studio .btn-primary { background:var(--studio-green); color:white; border-color:var(--studio-green); }
+.b-studio .btn-primary:enabled:hover { background:#10483d; }
+.b-studio .btn-secondary:enabled:hover { background:#edf6f2; border-color:#99bdae; }
+.b-studio :is(.writing-brief,.diagram-brief) .btn-primary.w-full {
+  min-height:44px; font-size:16px; font-weight:600;
+}
+.b-studio :is(.writing-brief,.diagram-brief,.node-editor) :is(label,select,input,textarea) { font-size:16px; line-height:1.5; }
+.b-studio :is(.writing-brief,.diagram-brief,.node-editor) :is(input:not([type=radio],[type=checkbox]),select,textarea) {
+  min-width:0; max-width:100%; border:1px solid #ccd9d6; padding:8px 10px; border-radius:8px; background:white; margin-top:4px;
+}
+.b-studio :is(.writing-brief,.diagram-brief fieldset) > * + * { margin-top:10px; }
+.b-studio :is(button,summary,textarea,input,select):focus-visible { outline:2px solid #34836c; outline-offset:2px; }
+.b-studio :is(.writing-brief,.diagram-brief) [role=alert] { padding:10px; border-radius:8px; background:#fff1f2; color:#9f1239; }
+.b-studio .writing-tools { padding:10px 12px; gap:6px; background:#f6f8f9; align-items:center; }
+.b-studio .writing-tools .tool-group { flex:0 1 auto; gap:3px; padding:0; border:0; background:transparent; }
+.b-studio .writing-tools .tool-group-label { width:auto; font-size:15px; margin:0 4px 0 0; color:#52665f; }
+.b-studio .writing-tools .typography-controls .tool-group-label { font-size:15px; flex-basis:100%; }
+.b-studio .writing-tools label { font-size:15px; margin:0 4px 0 0; gap:4px; }
+.b-studio .writing-tools :is(button,select,input[type=color]) {
+  font-size:15px; min-height:44px; height:44px; padding:3px 6px; gap:3px; border-radius:6px;
+}
+.b-studio .writing-tools input[type=color] { width:34px; padding:2px; }
+.b-studio .writing-count { font-size:15px; margin:0 0 0 auto; }
+@media(max-width:600px) {
+  .b-studio { gap:8px; }
+  .b-studio .draft-status { gap:6px; line-height:1.3; }
+  .b-studio .draft-status > div:first-of-type { flex:1 1 85%; }
+  .b-studio .draft-status.has-recovery { padding:6px 10px; }
+  .b-studio .draft-status :is(strong,p) { margin:0 4px 0 0; line-height:1.35; }
+  .b-studio .writing-tools :is(button,select) { min-height:44px; }
+}

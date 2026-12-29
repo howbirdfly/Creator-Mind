@@ -354,12 +354,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="creation-studio space-y-6" :class="{ 'focus-writing': focused }">
+  <div class="creation-studio b-studio" :class="{ 'focus-writing': focused }">
     <DraftStatus :state="localDraft.state.value" :at="localDraft.savedAt.value" :recovery="localDraft.hasRecovery.value" @recover="localDraft.recover" @discard="localDraft.discard" />
     <div class="creation-heading">
       <div>
-        <h2 class="page-main-title">先把主题定下来。</h2>
-        <p>选好参考资料，写完草稿后，再检查关键说法。</p>
+        <h2 class="page-main-title">AI 文章创作</h2>
+
       </div>
       <ol class="creation-steps" aria-label="创作流程">
         <li><span>01</span><strong>主题与资料</strong></li>
@@ -369,32 +369,34 @@ onBeforeUnmount(() => {
       <p v-if="recovered" role="status" class="mt-3 text-sm text-brand-700">已恢复上次登录时保留的草稿。</p>
     </div>
 
-    <CreationJobs v-show="!focused" ref="jobs" :signal="controller.signal" @select="importJob" />
-    <div class="grid items-start gap-6" :class="focused ? 'grid-cols-1' : 'xl:grid-cols-[320px_minmax(0,1fr)]'">
+    <CreationJobs class="studio-jobs" v-show="!focused" ref="jobs" :signal="controller.signal" @select="importJob" />
+    <div class="writer-grid grid items-start gap-4" :class="focused ? 'grid-cols-1' : 'xl:grid-cols-[320px_minmax(0,1fr)]'">
       <form v-show="!focused" class="writing-brief panel min-w-0 space-y-5 p-5 sm:p-6" @submit.prevent="generate">
         <div class="brief-heading"><span class="brief-number">01 /</span><div><h3 class="text-base font-semibold text-ink-950">写作准备</h3></div></div>
         <label for="article-title" class="block text-sm font-medium text-ink-700">创作主题
           <textarea id="article-title" v-model="title" rows="3" required minlength="2" maxlength="1000"
                     class="field mt-2 resize-y" placeholder="例如：青禾图书馆的开放与阅读活动"></textarea>
         </label>
-        <details class="brief-options rounded-xl border border-ink-100 p-3">
+        <details open class="brief-options rounded-xl border border-ink-100 p-3">
           <summary class="cursor-pointer text-sm text-ink-600">调整体裁、读者和字数</summary>
-          <div class="mt-4 space-y-4">
+          <div class="brief-fields">
             <label class="block text-sm text-ink-700">文章体裁<input v-model="format" maxlength="100" class="field mt-2" /></label>
             <label class="block text-sm text-ink-700">目标读者<input v-model="audience" maxlength="100" class="field mt-2" /></label>
             <label class="block text-sm text-ink-700">目标字数<input v-model.number="length" type="number" required min="1" max="5000" class="field mt-2" /></label>
           </div>
         </details>
+        <div class="source-fields">
         <label class="block text-sm text-ink-700">参考素材范围<select v-model="sharedMode" class="field mt-2" :disabled="busy"><option value="all">全部可用素材</option><option value="selected">选择素材</option><option value="none">不使用素材</option></select></label>
 
-            <SharedMaterialPicker :personal="materials" v-if="sharedMode === 'selected'" v-model="selectedSharedIds" :disabled="busy" />
-            <p v-if="sharedMode === 'selected' && !selectedSharedIds.length" class="text-sm text-amber-800">请选择素材，或切换为全部可用素材。</p>
         <label v-if="sharedMode !== 'none'" class="block text-sm text-ink-700">查找方式
           <select v-model="mode" aria-label="检索方式" :disabled="busy" class="field mt-2">
             <option value="keyword">按关键词查找</option>
             <option value="semantic">按语义查找</option>
           </select>
         </label>
+        </div>
+            <SharedMaterialPicker :personal="materials" v-if="sharedMode === 'selected'" v-model="selectedSharedIds" :disabled="busy" />
+            <p v-if="sharedMode === 'selected' && !selectedSharedIds.length" class="text-sm text-amber-800">请选择素材，或切换为全部可用素材。</p>
         <p v-if="materialsLoading" role="status" class="text-sm text-ink-500">正在读取素材…</p>
         <p v-if="materialsError" role="alert" class="text-sm text-rose-700">素材暂时无法读取，可直接写作。
           <button type="button" class="underline" @click="loadMaterials">重新读取</button>
@@ -414,6 +416,9 @@ onBeforeUnmount(() => {
         <section class="manuscript-panel panel min-w-0 overflow-hidden" aria-label="文章正文">
           <div class="manuscript-header flex flex-wrap items-center justify-between gap-3 border-b border-ink-100 px-5 py-4 sm:px-6">
             <div class="flex flex-wrap items-center gap-3"><div><h3 class="text-base font-semibold text-ink-950">文章正文</h3></div><button type="button" class="btn-secondary text-sm" :aria-pressed="focused" @click="focused = !focused">{{ focused ? '返回创作设置' : '专注编辑' }}</button></div>
+            <a v-if="applied" class="review-link" href="#writer-review">
+              {{ applied.sources.length }} 条依据 · {{ applied.verification ? ({ verified: '有证据支持', partial: '部分支持或存疑', not_verified: '当前资料无法核实' })[applied.verification.status] : '查看核查' }}
+            </a>
             <div class="manuscript-file-actions flex flex-wrap gap-2">
               <button type="button" class="btn-primary px-3 py-2 text-sm" :disabled="!editor || editor.isEmpty || busy || saving" @click="saveWork">{{ saving ? '正在保存…' : workId ? '保存修改' : '保存到作品' }}</button>
               <button type="button" class="btn-secondary px-3 py-2 text-sm" :disabled="!editor || editor.isEmpty || busy" @click="copyArticle"><AppIcon name="works" class="h-4 w-4" />复制正文</button>
@@ -435,7 +440,7 @@ onBeforeUnmount(() => {
           <p class="manuscript-save-note border-t border-ink-100 px-5 py-3 text-sm leading-5 text-ink-500 sm:px-6">作品保存会保留正文与字体排版；复制正文和 TXT 下载仅保留文字，带排版的文件请导出 HTML。编辑草稿自动保存在此浏览器，正式归档请保存到作品。</p>
         </section>
         <p v-if="exportMessage" role="status" class="px-1 text-sm text-brand-700">{{ exportMessage }}</p>
-        <section v-if="applied" class="panel p-5 sm:p-6" aria-label="生成结果">
+        <section v-if="applied" id="writer-review" class="panel writer-review" aria-label="生成结果">
           <details open>
             <summary class="cursor-pointer text-sm font-medium text-brand-800">文章依据与核查结果</summary>
             <p class="my-4 text-sm leading-5 text-ink-500">以下核查针对生成时的草稿快照，编辑后的正文需重新核查。</p>
@@ -450,6 +455,7 @@ onBeforeUnmount(() => {
   </div>
 </template>
 
+<style src="../styles/b-studio.css"></style>
 <style scoped>
 .creation-heading {
   display: grid;
@@ -560,5 +566,53 @@ onBeforeUnmount(() => {
 @keyframes draft-spin { to { transform:rotate(360deg); } }
 @media(min-width:1280px) { .writing-brief { position:sticky; top:6rem; } .focus-writing .manuscript-panel { max-width:72rem; margin:0 auto; } }
 @media(max-width:640px) { .manuscript-editor :deep(.tiptap) { min-height:22rem; } .manuscript-file-actions { width:100%; } .manuscript-file-actions button { flex:1 1 auto; } }
+
+
+.creation-studio .creation-heading { gap: 8px; align-items:center; padding:0; border:0; }
+.creation-studio .creation-steps li { font-size:15px; padding:0 10px; }
+.creation-studio .creation-steps span { font-size:15px; }
+.creation-studio .studio-jobs { padding:8px 12px; font-size:15px; }
+.creation-studio .studio-jobs :deep([role=status]), .review-link {
+  color:#145c4d; background:#eaf5f0; border-radius:8px; padding:5px 9px; font-size:15px;
+}
+.review-link:hover { text-decoration:underline; }
+.writer-review { scroll-margin-top:100px; padding:18px; }
+.creation-studio .writing-brief { padding:16px; }
+.writing-brief .brief-heading { padding-bottom:8px; }
+.writing-brief .brief-number { font-size:18px; }
+.writing-brief textarea.field { min-height:76px; height:82px; }
+.writing-brief .brief-options { padding:0; border:0; background:transparent; }
+.brief-options summary { color:#496059; font-size:15px; }
+.brief-fields { display:grid; grid-template-columns: minmax(0,1fr) 100px; gap:8px; margin-top:6px; }
+.brief-fields label:nth-child(2) { grid-column:1/-1; grid-row:2; }
+.manuscript-panel .manuscript-header { padding:12px 16px; gap:8px; }
+.manuscript-panel .manuscript-editor { padding:12px; background:#f6f8f9; }
+.manuscript-panel .draft-paper { border:1px solid #e2e8f0; border-radius:10px; box-shadow:none; }
+.manuscript-panel .paper-running-head { margin:0 18px; padding:12px 0; font-size:15px; }
+.manuscript-panel .article-name-field input { font-weight:600; font-family:inherit; font-size:19px; background:white; }
+.manuscript-panel .manuscript-editor :deep(.tiptap) { padding:18px 22px; }
+@media(max-width:640px) {
+  .creation-studio .creation-steps li { padding:0 4px; font-size:15px; }
+  .creation-studio .creation-steps span { font-size:15px; }
+  .manuscript-panel .manuscript-editor { padding:0; }
+  .manuscript-panel .manuscript-editor :deep(.tiptap) { padding:14px; }
+}
+
+
+.source-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(126px,1fr)); gap:8px; }
+.source-fields label { min-width:0; }
+.source-fields select.field { padding-inline:5px; }
+.creation-studio .studio-jobs :deep(article p) { font-size:15px; }
+.creation-studio .studio-jobs :deep(article strong) { font-size:15px; }
+@media(max-width:640px) {
+  .creation-studio .studio-jobs :deep(div:first-child) { gap:6px; }
+  .creation-studio .studio-jobs :deep(div:first-child > span) { flex:1; font-size:15px; line-height:1.5; }
+  .creation-studio .writing-brief { padding:12px; }
+  .creation-studio .writing-brief textarea.field { min-height:60px; height:60px; }
+  .creation-studio .writing-brief > * + * { margin-top:7px; }
+  .creation-studio .brief-fields { gap:5px; }
+  .creation-studio .writing-brief .field { min-height:38px; padding-block:6px; }
+  .creation-studio .brief-heading { padding-bottom:4px; }
+}
 
 </style>

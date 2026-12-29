@@ -1,3 +1,4 @@
+import { nextTick, reactive } from 'vue'
 import { mount } from '@vue/test-utils'
 import { afterEach, expect, it, vi } from 'vitest'
 import type { Diagram } from '@/api/diagrams'
@@ -48,5 +49,30 @@ it('separates editable SVG shapes and text and exports vector content without se
   expect(output).toContain('<rect')
   expect(output).not.toContain('data-editor-only')
   expect(output).not.toContain('<image')
+  view.unmount()
+})
+
+it('undoes and redoes a whole node reorder in one step', async () => {
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+    measureText: (text: string) => ({ width: text.length * 12 }),
+  } as CanvasRenderingContext2D)
+  const diagram = reactive<Diagram>({
+    title: '顺序', template: 'flowchart', input_type: 'work', input_id: '1',
+    source_title: '来源', scope: '全部', evidence: [],
+    nodes: ['甲', '乙'].map((text, i) => ({
+      order: i + 1, heading: text, text, time: null, status: 'supported', evidence_ids: ['E1'],
+    })),
+  })
+  const view = mount(DiagramPreview, { props: { diagram } })
+  const [first] = diagram.nodes.splice(0, 1)
+  diagram.nodes.push(first)
+  diagram.nodes.forEach((node, index) => { node.order = index + 1 })
+  await nextTick()
+  const sequence = () => diagram.nodes.map(node => node.order + node.text)
+  const action = (name: string) => view.findAll('button').find(button => button.text() === name)!.trigger('click')
+  await action('撤销')
+  expect(sequence()).toEqual(['1甲', '2乙'])
+  await action('重做')
+  expect(sequence()).toEqual(['1乙', '2甲'])
   view.unmount()
 })

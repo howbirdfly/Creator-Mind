@@ -1,0 +1,278 @@
+{
+  "checks": [
+    "round 0 sent and automatically received",
+    "round 1 sent and automatically received",
+    "round 2 sent and automatically received",
+    "round 3 sent and automatically received",
+    "round 4 sent and automatically received",
+    "round 5 sent and automatically received"
+  ],
+  "errors": [],
+  "responses": [
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/e3c1bb37-0bd7-4970-a4b0-0d41606b644f",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/e3c1bb37-0bd7-4970-a4b0-0d41606b644f",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/a59bbf7d-584b-4fb9-bcc6-4cb5eaadf5d6",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/e3c1bb37-0bd7-4970-a4b0-0d41606b644f",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "url": "/community/messages/e3c1bb37-0bd7-4970-a4b0-0d41606b644f",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/e3c1bb37-0bd7-4970-a4b0-0d41606b644f",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/a59bbf7d-584b-4fb9-bcc6-4cb5eaadf5d6",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/a59bbf7d-584b-4fb9-bcc6-4cb5eaadf5d6",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "url": "/community/messages/a59bbf7d-584b-4fb9-bcc6-4cb5eaadf5d6",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/e3c1bb37-0bd7-4970-a4b0-0d41606b644f",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/a59bbf7d-584b-4fb9-bcc6-4cb5eaadf5d6",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/e3c1bb37-0bd7-4970-a4b0-0d41606b644f",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "url": "/community/messages/e3c1bb37-0bd7-4970-a4b0-0d41606b644f",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/e3c1bb37-0bd7-4970-a4b0-0d41606b644f",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/a59bbf7d-584b-4fb9-bcc6-4cb5eaadf5d6",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/a59bbf7d-584b-4fb9-bcc6-4cb5eaadf5d6",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "url": "/community/messages/a59bbf7d-584b-4fb9-bcc6-4cb5eaadf5d6",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/e3c1bb37-0bd7-4970-a4b0-0d41606b644f",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/a59bbf7d-584b-4fb9-bcc6-4cb5eaadf5d6",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/e3c1bb37-0bd7-4970-a4b0-0d41606b644f",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "url": "/community/messages/e3c1bb37-0bd7-4970-a4b0-0d41606b644f",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/e3c1bb37-0bd7-4970-a4b0-0d41606b644f",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/a59bbf7d-584b-4fb9-bcc6-4cb5eaadf5d6",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/a59bbf7d-584b-4fb9-bcc6-4cb5eaadf5d6",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "url": "/community/messages/a59bbf7d-584b-4fb9-bcc6-4cb5eaadf5d6",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/e3c1bb37-0bd7-4970-a4b0-0d41606b644f",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "/community/messages/a59bbf7d-584b-4fb9-bcc6-4cb5eaadf5d6",
+      "method": "GET",
+      "status": 200
+    }
+  ]
+}

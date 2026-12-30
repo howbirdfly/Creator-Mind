@@ -1,0 +1,82 @@
+{
+  "checks": [
+    {
+      "name": "真实Agent角色 researcher",
+      "result": {
+        "status": "completed",
+        "intent": "retrieve_material",
+        "idempotency": true,
+        "history": "consistent"
+      }
+    },
+    {
+      "name": "真实Agent角色 writer",
+      "result": {
+        "status": "completed",
+        "intent": "create_content",
+        "idempotency": true,
+        "history": "consistent"
+      }
+    },
+    {
+      "name": "真实Agent角色 verifier",
+      "result": {
+        "status": "completed",
+        "intent": "fact_check",
+        "idempotency": true,
+        "history": "consistent"
+      }
+    },
+    {
+      "name": "真实Agent角色 editor",
+      "result": {
+        "status": "completed",
+        "intent": "chat",
+        "idempotency": true,
+        "history": "consistent"
+      }
+    },
+    {
+      "name": "真实文章助手 publish",
+      "result": {
+        "action": "publish",
+        "fields": [
+          "action",
+          "titles",
+          "summary",
+          "social_post"
+        ]
+      }
+    },
+    {
+      "name": "真实文章助手 revise",
+      "result": {
+        "action": "revise",
+        "fields": [
+          "action",
+          "revised"
+        ]
+      }
+    },
+    {
+      "name": "真实文章助手 study",
+      "result": {
+        "action": "study",
+        "fields": [
+          "action",
+          "cards",
+          "questions"
+        ]
+      }
+    },
+    {
+      "name": "真实对话记忆、重命名与删除",
+      "result": {
+        "long_term": "created and cleared",
+        "conversation": "renamed and deleted"
+      }
+    }
+  ],
+  "failures": [],
+  "cleanup": "done"
+}

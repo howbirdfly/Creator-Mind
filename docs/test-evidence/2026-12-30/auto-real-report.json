@@ -1,0 +1,15 @@
+{
+  "checks": [
+    {
+      "name": "真实Agent角色 auto",
+      "result": {
+        "status": "completed",
+        "intent": "create_content",
+        "idempotency": true,
+        "history": "consistent"
+      }
+    }
+  ],
+  "failures": [],
+  "cleanup": "done"
+}

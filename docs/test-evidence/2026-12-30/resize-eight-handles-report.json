@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "e",
+    "w",
+    "n",
+    "s",
+    "ne",
+    "nw",
+    "se",
+    "sw"
+  ],
+  "errors": [],
+  "savedReopened": true,
+  "exported": true
+}

@@ -1,0 +1,113 @@
+{
+  "stamp": "8602257418",
+  "started": "2026-12-30T03:44:17.418Z",
+  "checks": [
+    {
+      "name": "真实服务健康与依赖就绪",
+      "detail": {
+        "status": "ready",
+        "checks": {
+          "postgres": "ok",
+          "redis": "ok"
+        }
+      }
+    },
+    {
+      "name": "浏览器注册登录 a",
+      "detail": {
+        "username": "qa_full_a_8602257418",
+        "id": "f6fb26a2-bbcd-4d91-a5bc-3d241eff3db4"
+      }
+    },
+    {
+      "name": "浏览器注册登录 b",
+      "detail": {
+        "username": "qa_full_b_8602257418",
+        "id": "7dea662f-9fa9-4a4e-be53-3358b8ccde50"
+      }
+    },
+    {
+      "name": "普通用户权限限制和退出重新登录"
+    },
+    {
+      "name": "真实文件上传和后台索引",
+      "detail": {
+        "status": "ready",
+        "filename": "qa-visual-8602257418.txt"
+      }
+    },
+    {
+      "name": "104条共享素材、分类与个人共享联合检索",
+      "detail": [
+        {
+          "mode": "keyword",
+          "evidence": 2
+        },
+        {
+          "mode": "semantic",
+          "evidence": 2
+        }
+      ]
+    },
+    {
+      "name": "真实AI文章任务、跨页检索、正文导入与保存",
+      "detail": {
+        "job": "completed",
+        "evidence": 2,
+        "verification": "partial",
+        "work": "0ea2eef3-2c04-44b3-b858-98911697bd02"
+      }
+    },
+    {
+      "name": "知识图解联合素材真实生成、编辑撤销、导出保存",
+      "detail": {
+        "nodes": 7,
+        "evidence": 2
+      }
+    },
+    {
+      "name": "互动导读真实生成与保存",
+      "detail": {
+        "status": "completed",
+        "cards": 3
+      }
+    },
+    {
+      "name": "真实联网＋全部素材对话与Markdown显示",
+      "detail": {
+        "web": 5,
+        "materials": 4
+      }
+    },
+    {
+      "name": "素材广场导入后真实索引和检索",
+      "detail": {
+        "ready": "ready",
+        "evidence": 1
+      }
+    },
+    {
+      "name": "真实任务删除与已保存作品保留"
+    },
+    {
+      "name": "清理测试账号 qa_full_a_8602257418"
+    },
+    {
+      "name": "清理测试账号 qa_full_b_8602257418"
+    }
+  ],
+  "failures": [
+    {
+      "name": "广场发布直接展示、收藏隔离和下载权限",
+      "error": "TimeoutError: locator.waitFor: Timeout 25000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.community-bubble').filter({ hasText: 'QA回复-8602257418' }) to be visible\u001b[22m\n"
+    }
+  ],
+  "pageErrors": [],
+  "downloads": [
+    "full-article.html",
+    "full-diagram.svg",
+    "full-diagram.png",
+    "full-plaza-work.md"
+  ],
+  "finished": "2026-12-30T03:46:25.808Z"
+}

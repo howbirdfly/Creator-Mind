@@ -1,0 +1,188 @@
+{
+  "pages": [
+    {
+      "route": "/",
+      "width": 1440,
+      "url": "/",
+      "title": "创作工作台 · CreatorMind",
+      "text": 579,
+      "overflow": false,
+      "overlay": false,
+      "errors": false
+    },
+    {
+      "route": "/library",
+      "width": 1440,
+      "url": "/library",
+      "title": "作品与素材库 · CreatorMind",
+      "text": 8961,
+      "overflow": false,
+      "overlay": false,
+      "errors": false
+    },
+    {
+      "route": "/creation",
+      "width": 1440,
+      "url": "/creation",
+      "title": "文章创作 · CreatorMind",
+      "text": 734,
+      "overflow": false,
+      "overlay": false,
+      "errors": false,
+      "editor": 448
+    },
+    {
+      "route": "/diagrams",
+      "width": 1440,
+      "url": "/diagrams",
+      "title": "知识图解 · CreatorMind",
+      "text": 464,
+      "overflow": false,
+      "overlay": false,
+      "errors": false
+    },
+    {
+      "route": "/guide",
+      "width": 1440,
+      "url": "/guide",
+      "title": "互动知识导读 · CreatorMind",
+      "text": 554,
+      "overflow": false,
+      "overlay": false,
+      "errors": false
+    },
+    {
+      "route": "/works",
+      "width": 1440,
+      "url": "/works",
+      "title": "我的作品 · CreatorMind",
+      "text": 3595,
+      "overflow": false,
+      "overlay": false,
+      "errors": false
+    },
+    {
+      "route": "/community",
+      "width": 1440,
+      "url": "/community",
+      "title": "作品广场 · CreatorMind",
+      "text": 789,
+      "overflow": false,
+      "overlay": false,
+      "errors": false
+    },
+    {
+      "route": "/conversations",
+      "width": 1440,
+      "url": "/conversations",
+      "title": "创作对话 · CreatorMind",
+      "text": 447,
+      "overflow": false,
+      "overlay": false,
+      "errors": false
+    },
+    {
+      "route": "/settings",
+      "width": 1440,
+      "url": "/settings",
+      "title": "账号设置 · CreatorMind",
+      "text": 516,
+      "overflow": false,
+      "overlay": false,
+      "errors": false
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "url": "/",
+      "title": "创作工作台 · CreatorMind",
+      "text": 557,
+      "overflow": false,
+      "overlay": false,
+      "errors": false
+    },
+    {
+      "route": "/library",
+      "width": 390,
+      "url": "/library",
+      "title": "作品与素材库 · CreatorMind",
+      "text": 8940,
+      "overflow": false,
+      "overlay": false,
+      "errors": false
+    },
+    {
+      "route": "/creation",
+      "width": 390,
+      "url": "/creation",
+      "title": "文章创作 · CreatorMind",
+      "text": 713,
+      "overflow": false,
+      "overlay": false,
+      "errors": false,
+      "editor": 352
+    },
+    {
+      "route": "/diagrams",
+      "width": 390,
+      "url": "/diagrams",
+      "title": "知识图解 · CreatorMind",
+      "text": 443,
+      "overflow": false,
+      "overlay": false,
+      "errors": false
+    },
+    {
+      "route": "/guide",
+      "width": 390,
+      "url": "/guide",
+      "title": "互动知识导读 · CreatorMind",
+      "text": 533,
+      "overflow": false,
+      "overlay": false,
+      "errors": false
+    },
+    {
+      "route": "/works",
+      "width": 390,
+      "url": "/works",
+      "title": "我的作品 · CreatorMind",
+      "text": 3574,
+      "overflow": false,
+      "overlay": false,
+      "errors": false
+    },
+    {
+      "route": "/community",
+      "width": 390,
+      "url": "/community",
+      "title": "作品广场 · CreatorMind",
+      "text": 768,
+      "overflow": false,
+      "overlay": false,
+      "errors": false
+    },
+    {
+      "route": "/conversations",
+      "width": 390,
+      "url": "/conversations",
+      "title": "创作对话 · CreatorMind",
+      "text": 373,
+      "overflow": false,
+      "overlay": false,
+      "errors": false
+    },
+    {
+      "route": "/settings",
+      "width": 390,
+      "url": "/settings",
+      "title": "账号设置 · CreatorMind",
+      "text": 495,
+      "overflow": false,
+      "overlay": false,
+      "errors": false
+    }
+  ],
+  "errors": [],
+  "failures": []
+}

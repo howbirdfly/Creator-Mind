@@ -1,0 +1,14 @@
+{
+  "stamp": "8602417856",
+  "started": "2026-12-30T03:46:57.856Z",
+  "checks": [],
+  "failures": [
+    {
+      "name": "真实管理员登录",
+      "error": "Error: admin login HTTP 429"
+    }
+  ],
+  "pageErrors": [],
+  "downloads": [],
+  "fatal": "Error: admin login HTTP 429"
+}

@@ -1,0 +1,195 @@
+{
+  "tested_commit": "72f56d4649c9d4290ad2b92f1be8b18c91dc9b27",
+  "execution_date": "2026-12-30",
+  "timezone": "Asia/Shanghai",
+  "source_directory": "C:\\Users\\LUOSHU~1\\AppData\\Local\\Temp\\creatormind-community-qa\\acceptance-20261230-114315",
+  "artifacts": [
+    {
+      "file": "final-full-backend-tests.xml",
+      "bytes": 36941,
+      "sha256": "a23fa55254c3e747655239dfad3ae2e29fa3fc6d9b2fcddb6b66cc64c7571589"
+    },
+    {
+      "file": "final-full-backend-tests.log",
+      "bytes": 580,
+      "sha256": "07f454e8cd047ae4cdd9ee8366ef082f37bf80c72891ab526b867ae98954509e"
+    },
+    {
+      "file": "frontend-tests.json",
+      "bytes": 55353,
+      "sha256": "6b1a38e65d0ee71db737de6feb2f15b61584accfdf19769a52606d9286bbecec"
+    },
+    {
+      "file": "full-real-report.json",
+      "bytes": 2700,
+      "sha256": "83f72fb993a5bb77b87633d209d77099ed9933a7df1600a8b777fee1bff591ed"
+    },
+    {
+      "file": "social-admin-real-report.json",
+      "bytes": 1113,
+      "sha256": "cd0305fae25929823c1315be9c0fab0c60e64fe1b974ce647060a246d799f678"
+    },
+    {
+      "file": "social-admin-retest-report.json",
+      "bytes": 282,
+      "sha256": "cc7dd254bff52c6022cb932ea62c6327d028c35d9b873a654eb52a68900e80a9"
+    },
+    {
+      "file": "roles-assist-real-report.json",
+      "bytes": 1763,
+      "sha256": "adc5e26d99c26cd5f6252a04504d4164542766845a1cd751336f067d14200fb2"
+    },
+    {
+      "file": "auto-real-report.json",
+      "bytes": 280,
+      "sha256": "f27e5270d47903c76007a26c3795968355f2c48f4aaa34b2f595a76bb5ba02b3"
+    },
+    {
+      "file": "file-real-report.json",
+      "bytes": 176,
+      "sha256": "cbfcb890628ba30113d546439250abcc76a36a2cedb63c55633e45a3727aeb1f"
+    },
+    {
+      "file": "pages-real-report.json",
+      "bytes": 4116,
+      "sha256": "c423e30e942701f4cd2b30e6c9be48729af2adb62b952489cd36ce43e4d80977"
+    },
+    {
+      "file": "shape-independent-report.json",
+      "bytes": 223,
+      "sha256": "d3f6a2774ac70e0b99ea7fb6e1022aaedfe620104ed91b8553bffd0b4de46a02"
+    },
+    {
+      "file": "resize-eight-handles-report.json",
+      "bytes": 157,
+      "sha256": "9fc4d1c7747cc4d02242607f1677a730063e1b633bb082150f81fe78194fa170"
+    },
+    {
+      "file": "messages-retest-report.json",
+      "bytes": 6221,
+      "sha256": "a3329706dd48867200568eee5dfde497de8556e7bad164f9dddcc59ea7ccf53b"
+    },
+    {
+      "file": "full-shared-audit.json",
+      "bytes": 34604,
+      "sha256": "24d84a193757318392cecde5fe7e1d307bdd33c83d548102cd841bafbdbf6120"
+    },
+    {
+      "file": "full-article.html",
+      "bytes": 4974,
+      "sha256": "d60c22a10aecf9cd5482927f026abfe7597a05b0ed3cf7b1cd484635b61670c1"
+    },
+    {
+      "file": "full-diagram.svg",
+      "bytes": 12085,
+      "sha256": "53fcf4e27b7695082e7ae318eb675e008c80dfcc5e65a7f08da2725d48ccb85e"
+    },
+    {
+      "file": "full-diagram.png",
+      "bytes": 511116,
+      "sha256": "1f9865eb7bb5cb5e98f7a9f1815bbda8d05e2519f2b3f19699c509da80d91b07"
+    },
+    {
+      "file": "full-plaza-work.md",
+      "bytes": 1338,
+      "sha256": "24d01c111e4c93e28ee3b04e99364daf80ade2b5540d3a1e78a3dde69369b25b"
+    },
+    {
+      "file": "social-work.md",
+      "bytes": 111,
+      "sha256": "b74460ec29c22f6ba60b625e9643a9385f590d1e8f4802c2c4eb412be3b2172e"
+    },
+    {
+      "file": "resize-eight-handles.svg",
+      "bytes": 4063,
+      "sha256": "0e72da0e9970ad9f5f2185a1bd02c9d2f4ce22c6c3e4289d3e80156beedaa186"
+    },
+    {
+      "file": "shape-independent.svg",
+      "bytes": 4284,
+      "sha256": "f910f21ddd9f8b669c2f1bf194670a980d798d6b8634e5de8f6a29e70ce52b2a"
+    },
+    {
+      "file": "full-diagram-browser.png",
+      "bytes": 520797,
+      "sha256": "e04a57e1bed09d9da7290b191b0fa8ea470002d7816365051ae094eea6efa4f8"
+    },
+    {
+      "file": "full-diagram.png",
+      "bytes": 511116,
+      "sha256": "1f9865eb7bb5cb5e98f7a9f1815bbda8d05e2519f2b3f19699c509da80d91b07"
+    },
+    {
+      "file": "messages-retest-mobile.png",
+      "bytes": 59313,
+      "sha256": "b41e44bfa898f1e5511f7df422774b0d304fc4ed3b66547d1f5a7e735b686ff8"
+    },
+    {
+      "file": "page-community-1440.png",
+      "bytes": 195266,
+      "sha256": "af28a1fb5a4b00b87d31b8d179639a601755ad23bc2d89750abeb271ca0672bb"
+    },
+    {
+      "file": "page-community-390.png",
+      "bytes": 76485,
+      "sha256": "648f05b5d875fe4b4b898924f6a4d27794c627e7bb8d6bbc2dbf1b4b275f7413"
+    },
+    {
+      "file": "page-creation-1440.png",
+      "bytes": 130605,
+      "sha256": "3248ad0e6182eca04d1fddfb807226e1e66b6eceec7ca4e56c6fb70939073ac5"
+    },
+    {
+      "file": "page-creation-390.png",
+      "bytes": 43951,
+      "sha256": "9c10ba09905aebaa879c86b46fd25f3583103984ed39fd97a9fe9bb87558ce3f"
+    },
+    {
+      "file": "page-diagrams-1440.png",
+      "bytes": 136409,
+      "sha256": "5977c1fb82e09af3cd77ad68e571e5c16e5458568bfcbc194195f819330a6eb2"
+    },
+    {
+      "file": "page-diagrams-390.png",
+      "bytes": 50238,
+      "sha256": "f905f283237d2b2046ce3581cbfc6bcd410fc33879297ff03f3c8e33c5be3558"
+    },
+    {
+      "file": "resize-eight-handles.png",
+      "bytes": 219809,
+      "sha256": "a48a3ba8bd8bf6cbeda77552c7b0598f66e97553cae8dd1420c196fc736fa71a"
+    },
+    {
+      "file": "shape-independent-desktop.png",
+      "bytes": 201610,
+      "sha256": "0fe53e52f53bb2e2747ef03231c114a5ded078d96345eaed06951fa2b8cb4ea9"
+    },
+    {
+      "file": "shape-independent-mobile.png",
+      "bytes": 59203,
+      "sha256": "b6007f4221ab1a9659a261ce04afd3f35974bc882642d605176902a0490b5523"
+    },
+    {
+      "file": "social-real-chat-mobile.png",
+      "bytes": 81454,
+      "sha256": "98b53ff2870f0092cf69a17da0ac46517a5cec22c6acf8f321663115e2978f1e"
+    },
+    {
+      "file": "environment.json",
+      "bytes": 496,
+      "sha256": "4162462d6c11c95e59053dd582d3281cbc586c5136c147c499e06d80f8f8282b"
+    },
+    {
+      "file": "cleanup-verification.json",
+      "bytes": 214,
+      "sha256": "8393b6db607c428066d47b111baf4e3a6539053824891e997bdaa5fa115db644"
+    }
+  ],
+  "excluded": [
+    "account/session state files",
+    "session cookies and tokens",
+    "account passwords",
+    "model API keys",
+    "temporary scripts containing local administrator credentials"
+  ]
+}
